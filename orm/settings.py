@@ -15,29 +15,19 @@ ROOT_URLCONF = "orm.urls"
 
 STATIC_URL = "static/"
 
+'''
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+'''
 
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql_psycopg2",
-        "NAME": "postgres",
-        "USER": "admin",
-        "PASSWORD": "LocalPasswordOnly",
-        "HOST": "db",
-        "PORT": "5432",
-    }
-}
-"""
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / 'db.sqlite3',
     }
 }
-"""
 
 LOGGING = {
     "version": 1,
@@ -62,8 +52,8 @@ LOGGING = {
         "django.db.backends": {
             "level": "DEBUG",
             # "handlers": ["file", "console"],
-            # "handlers": ["file"],
-            "handlers": ["console"],
+             "handlers": ["file"],
+            #"handlers": ["console"],
         }
     },
 }

@@ -41,15 +41,12 @@ GRANT ALL ON SCHEMA public TO postgres, public;
 
 ... then migrate again, and re-create your superuser
 """
-'''
+
 # Seed a few users in the database
-User.objects.create(name='Dan')
-User.objects.create(name='Robert')
+Place.objects.create(name='School')
+Place.objects.create(name='Home')
 
-for u in User.objects.all():
-    print(f'ID: {u.id} \tUsername: {u.name}')
-'''
+for p in Place.objects.all():
+    print(f'Place: {p.name}')
 
 
-#Place.objects.filter(name="Leonard LLC").count()  # Indexed query
-Place.objects.filter(name__iexact="Leonard LLC").count()
